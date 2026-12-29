@@ -32,9 +32,7 @@ import AddRecipeModal from '../components/AddRecipeModal';  // Modal for adding 
 import { Button } from 'react-native';
 import { addRecipeToShoppingList } from '../services/api';
 
-interface RecipesScreenProps {
-  recipe?: Recipe;
-  userID?: string;
+  recipes: Recipe[];
 }
 
 interface RecipeDetailProps {
@@ -42,12 +40,20 @@ interface RecipeDetailProps {
   userId: string;
 }
 
-export default function RecipesScreen(
-  recipe?: Recipe,
-  userID?: string
-): JSX.Element {
+export default function RecipesScreen({ recipes }: RecipesScreenProps): JSX.Element {
+    // Debug: log recipes prop
+    console.log('RecipesScreen recipes:', recipes);
+
+    // Fallback UI if recipes is undefined or empty
+    if (!recipes || recipes.length === 0) {
+      return (
+        <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center' }}>
+          <Text>No recipes found. Try adding one!</Text>
+        </View>
+      );
+    }
   // === Global State ===
-  const { recipes, currentUser, setRecipes } = useRecipeStore();
+  const { currentUser, setRecipes } = useRecipeStore();
 
   // === Local State ===
   const [loading, setLoading] = useState<boolean>(true); // Loading indicator while fetching recipes

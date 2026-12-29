@@ -8,6 +8,9 @@ import GitHubRecipesScreen from './screens/GitHubRecipesScreen';
 import ShoppingListScreen from './screens/ShoppingListScreen';
 
 export default function App() {
+    // Debug: log currentUser and recipes
+    console.log('App currentUser:', currentUser);
+    console.log('App recipes:', useRecipeStore.getState().recipes);
   const { currentUser } = useRecipeStore();
   const [activeTab, setActiveTab] = React.useState<'recipes' | 'ingredients' | 'github' | 'shopping'>('recipes');
   const [apiReady, setApiReady] = React.useState(false);
@@ -65,7 +68,9 @@ export default function App() {
       </View>
 
       {/* Main Content */}
-      {activeTab === 'recipes' && <RecipesScreen />}
+      {activeTab === 'recipes' && (
+        <RecipesScreen recipes={useRecipeStore.getState().recipes || []} />
+      )}
       {activeTab === 'ingredients' && <IngredientsScreen />}
       {activeTab === 'github' && <GitHubRecipesScreen />}
       {activeTab === 'shopping' && <ShoppingListScreen />}
